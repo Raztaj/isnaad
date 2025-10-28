@@ -1,0 +1,15 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <title>{{ filename }}</title>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/highlight.js/11.11.1/styles/default.min.css">
+    <link rel="stylesheet" href="{{ url_for('static', filename='style.css') }}">
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/highlight.js/11.11.1/highlight.min.js"></script>
+</head>
+<body>
+    <h1>{{ filename }}</h1>
+    <pre><code class="language-{{ filename.split('.')[-1] }}">{{ content }}</code></pre>
+    <a href="{{ url_for('index') }}" class="back-link">Back to file list</a>
+    <script>hljs.highlightAll();</script>
+</body>
+</html>
